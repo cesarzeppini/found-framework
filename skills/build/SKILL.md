@@ -1,6 +1,6 @@
 ---
 name: build
-description: Executes tasks.md — Stage 0 prep first, then vertical slices, each gated on implement → test → full suite → pass or stop. Standard tier. Applies the minimum-viable rule and inline security, runs design-system-guard on UI slices, and parks ambiguity instead of asking. Triggers once tasks.md exists and the spec is approved.
+description: Executes tasks.md — Stage 0 prep first, then vertical slices, each gated on implement → test → fast tests → pass or stop, with the full suite at set points. Standard tier. Applies the minimum-viable rule and inline security, runs design-system-guard on UI slices, and parks ambiguity instead of asking. Triggers once tasks.md exists and the spec is approved.
 ---
 
 # Build
@@ -11,7 +11,7 @@ Execute `work/<feature>/tasks.md`. Standard tier unless a task package says othe
 
 Build works on a feature branch, never the default branch. If the run starts on the default branch, create `<feature>` (or the branch pattern STACK.md names) first.
 
-**One commit per gate passed:** Stage 0 once its gate passes, then each slice once the full suite passes — `slice 3: invite acceptance`, or the commit style STACK.md names. Commit before logging `passed` in `decisions.md`, so a passed line always has a commit behind it. Never push, never rewrite earlier commits; the human decides what reaches the remote and how it merges.
+**One commit per gate passed:** Stage 0 once its gate passes, then each slice once its gate passes — `slice 3: invite acceptance`, or the commit style STACK.md names. Commit before logging `passed` in `decisions.md`, so a passed line always has a commit behind it. Never push, never rewrite earlier commits; the human decides what reaches the remote and how it merges.
 
 ## Stage 0 — prepare
 
@@ -31,7 +31,16 @@ A task Plan marked **human-required** — a credential, a dashboard click-throug
 
 Each slice, in order:
 
-**implement → write the test for the new behaviour → run the full suite → pass, or stop.**
+**implement → write the test for the new behaviour → run the fast tests → pass, or stop.**
+
+**Fast tests** are the slice's own tests plus whatever the project's test runner counts as related to the changed files — the fast command STACK.md names. **The full suite** still runs, just not on every slice:
+
+- at the end of Stage 0
+- on any slice that touches shared ground: the schema, sign-in or permissions, a shared component, config
+- on the last slice, before handing to review
+- when a run resumes
+
+If the full suite fails at one of those points, the per-slice commits say where to look: find the first slice commit where it fails (`git bisect` works), reopen that slice, and log it as `attempt N failed`. If STACK.md names no fast command, every slice runs the full suite, as before.
 
 Not "build now, test later." A slice that passes only because no test exists for it hasn't passed. The failure this prevents is building ten slices and discovering at review that slice three never worked.
 

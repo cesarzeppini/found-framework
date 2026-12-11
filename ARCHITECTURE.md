@@ -316,7 +316,7 @@ If the project has no test runner, standing one up is Stage 0's job — otherwis
 
 #### Then slices
 
-Each slice: **implement → write the test for the new behaviour → run the full suite → pass, or stop.**
+Each slice: **implement → write the test for the new behaviour → run the fast tests → pass, or stop.** Fast tests are the slice's own tests plus the runner's related-files set, named in STACK.md. The full suite runs at the end of Stage 0, on slices touching shared ground (schema, sign-in, shared components, config), on the last slice and on resume — every slice paying for the full suite gets slow as a project grows, and the per-slice commits make a late failure cheap to trace with `git bisect`. No fast command in STACK.md means every slice runs the full suite.
 
 Not "build now, test later." A slice that passes only because no test exists for it hasn't passed. The failure mode this prevents: building ten slices and discovering at review that slice three never worked.
 

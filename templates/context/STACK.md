@@ -22,11 +22,19 @@ How authentication works, where sessions live, how authorisation is expressed. W
 
 ## Testing `[derive]`
 
-Test runner, how the suite is invoked, where tests live, what "the full suite" means. Browser harness (Playwright, axe), if configured. If the app has sign-in: the login route review's browser pass should use (e.g. `/login`), and that `FOUND_TEST_EMAIL` / `FOUND_TEST_PASSWORD` in the local env hold a test account — the values never go in this file.
+Test runner, how the suite is invoked, where tests live, what "the full suite" means. **The fast command**: how to run one test file plus the tests related to changed files (e.g. the runner's related or changed mode) — build runs it on each slice and keeps the full suite for set points. Browser harness (Playwright, axe), if configured. If the app has sign-in: the login route review's browser pass should use (e.g. `/login`), and that `FOUND_TEST_EMAIL` / `FOUND_TEST_PASSWORD` in the local env hold a test account — the values never go in this file.
 
 How the local stack is started and reset, for proofs (the security tests that attack it, local only — `skills/checks/security-audit/references/proofs.md`).
 
 If any of these is missing, standing it up is a Stage 0 task — the slice gates have nothing to run otherwise.
+
+## Framework `[derive]`
+
+```
+found: <version>
+```
+
+The Found version this project was set up or last checked against, from the framework's `.claude-plugin/plugin.json`. `run` compares it and notes a difference in the report; a human updates it after reading CHANGELOG.md.
 
 ## Git `[derive]`
 
