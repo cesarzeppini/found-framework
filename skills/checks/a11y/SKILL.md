@@ -1,19 +1,21 @@
 ---
 name: a11y
-description: Runs once at end of feature, over the same browser pass that captures the screenshots. axe-core catches the mechanical violations; a judgment layer covers keyboard traps, focus order, and labels that exist but say nothing. Blocking on critical and serious findings. Triggers during review, on every route in the spec's affected-screens list.
+description: Runs once at end of feature, over the same signed-in browser pass that feeds design-quality. No images needed. axe-core catches the mechanical violations; a judgment layer covers keyboard traps, focus order, and labels that exist but say nothing. Blocking on critical and serious findings. Triggers during review, on every route in the spec's affected-screens list.
 ---
 
 # a11y
 
-Runs at end of feature, over the same browser pass as the screenshots — one run, two outputs. Blocking.
+Runs at end of feature, over the same browser pass that captures screenshots for design-quality — one run, two outputs. axe reads the live page, not the images. Blocking.
 
 ## Deterministic pass
 
 ```bash
-node scripts/screenshots.mjs --base <url> --routes <affected screens> --out work/<feature>/out/screens --axe
+node scripts/screenshots.mjs --base <url> --routes <affected screens> --out work/<feature>/out/screens --axe [--login <route>]
 ```
 
-If `run` was invoked with `--no-screenshots`, add `--no-images`: the browser still navigates every route and axe still runs, the PNGs just aren't written. This check never skips because screenshots were turned off — the two are independent outputs of the same pass.
+Add `--login <route>` when the affected screens sit behind sign-in (STACK.md names the route). It signs in once with `FOUND_TEST_EMAIL` and `FOUND_TEST_PASSWORD` — a test account, never a real one — and reuses the session for every route. Without it, a route that redirects to sign-in fails loudly instead of auditing the login page.
+
+If `run` was invoked with `--no-screenshots`, add `--no-images`: the browser still navigates every route and axe still runs, the PNGs just aren't written. This check never skips because screenshots were turned off.
 
 axe-core runs against WCAG 2.0/2.1 A and AA on every route at both viewports, and writes `out/screens/a11y.json`. The script exits non-zero when anything critical or serious is found.
 
@@ -40,7 +42,7 @@ Severity thresholds and the retry limit come from RULES.md — axe's scale maps 
 | Severity | Handling |
 |---|---|
 | critical, serious | Blocking, per RULES.md. |
-| moderate, minor | Park, per RULES.md. Fix in place when the fix is unambiguous. |
+| moderate, minor | Park, per RULES.md. Review writes no code — name the fix so build can apply it. |
 | judgment findings | Rate on user impact, not on axe's absent verdict. A keyboard trap is critical however it was found. |
 
 Blocking never means waiting for a human. If a critical finding survives its fix attempts, the run **ends** and the finding goes to the final report with what was tried.

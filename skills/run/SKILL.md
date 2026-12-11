@@ -22,8 +22,8 @@ Without this skill there is no loop — just five skills a human prompts one by 
 
 Per-invocation overrides, not project settings — they change nothing in `context/` and apply to this run only. Default (no flags) is the full pipeline described below, unchanged.
 
-- **`--no-screenshots`** — Review skips writing the screenshot images. `checks/a11y` still runs against the same live pages (the browser pass runs `--no-images` instead of skipping outright — see [scripts/screenshots.mjs](../../scripts/screenshots.mjs)), so a11y coverage doesn't silently drop with the visual artifact.
-- **`--no-distribution`** — Ship skips the tier × channel fan-out entirely: no changelog, no social posts, no blog, nothing in `out/` per channel. `out/report.html` and legal drafting are unaffected — neither is a channel, and legal is never toggleable (RULES.md).
+- **`--no-screenshots`** — Review skips writing the screenshot images, so `checks/design-quality` is skipped and says so. `checks/a11y` still runs against the same live pages (the browser pass runs `--no-images` — see [scripts/screenshots.mjs](../../scripts/screenshots.mjs)).
+- **`--no-distribution`** — Ship skips the tier × channel fan-out entirely: no changelog, no social posts, no blog, nothing in `out/` per channel. `out/report.md` and legal drafting are unaffected — neither is a channel, and legal is never toggleable (RULES.md).
 - **`--channels=<ch1,ch2,...>`** — Overrides `context/DISTRIBUTION.md`'s on/off switches for this run only, without editing the file. Still intersected with the feature tier from Plan — a fix-tier feature with `--channels=blog` still produces only a changelog line, because the tier ceiling isn't a flag.
 
 ## Preconditions
@@ -60,7 +60,7 @@ Between them the run is unattended. That is the whole point: the human trades fi
 
 **Build** — standard tier. Stage 0 prep, then slices in order, each gated on implement → test → full suite. A failing slice blocks the next; bounded fix attempts, then terminate into the report.
 
-**Review** — reasoning tier, in the other harness where the MCP link exists, otherwise same harness with the fallback noted. User-story test, screenshots, then the six checks in parallel. Blocking findings go back to build for the retry limit.
+**Review** — reasoning tier, in the other harness where the MCP link exists, otherwise same harness with the fallback noted. User-story test, the browser pass, then the six checks in parallel. Blocking findings go back to build for the retry limit.
 
 **Ship** — light tier for copy. Tier × channel fan-out, all channels in parallel, everything into `out/`, unpublished.
 
@@ -68,7 +68,7 @@ Each stage hands the next what it produced, and hands the report what it decided
 
 ## Assembling the final report
 
-Ship writes `out/report.html`, but the run owns what goes in it.
+Ship writes `out/report.md`, but the run owns what goes in it.
 
 **Report decisions, not activity** — see RULES.md. Nobody needs the list of files touched or commands run; a report that narrates the run buries the two lines that actually needed a human. Order it so a reader who stops after the first section has still seen everything that changes what they do next:
 
@@ -91,7 +91,7 @@ Ship writes `out/report.html`, but the run owns what goes in it.
 
 **3 — Findings.** Check results, severity marked, blocking or advisory. One line per check including the clean ones, so a check that never ran is distinguishable from one that found nothing.
 
-**4 — Produced.** What shipped against the spec's acceptance criteria, screenshots per route and viewport, and the collateral in `out/` linked from the manifest.
+**4 — Produced.** What shipped against the spec's acceptance criteria, and the collateral in `out/` linked from the manifest.
 
 **5 — Component registry.** From `design-system-guard --registry`: the approved components, then every unmarked component that is imported anywhere with its import count, then a count of the unmarked and unimported. **The whole codebase, not this run's diff** — in a new project the codebase is the backlog, and a component in use since before the framework arrived shows up in no diff. Inventory, not a finding; it doesn't block, and a long first list is expected.
 

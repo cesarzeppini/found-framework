@@ -1,6 +1,6 @@
 ---
 name: review
-description: End-of-feature pass over the diff against SPEC.md — user-story test, screenshots of every affected route, then a11y, security-audit, compliance, code-quality, design-quality and design-system-guard running in parallel on the same diff. Reasoning tier, writes no code, and runs in the harness that did not build. Triggers when every slice in tasks.md has passed.
+description: End-of-feature pass over the diff against SPEC.md — user-story test, one signed-in browser pass over every affected route, then a11y, security-audit, compliance, code-quality, design-quality and design-system-guard running in parallel on the same diff. Reasoning tier, writes no code, and runs in the harness that did not build. Triggers when every slice in tasks.md has passed.
 ---
 
 # Review
@@ -21,7 +21,7 @@ If review finds something broken, it reports it — the fix goes back through bu
 
 While walking it, also check the reverse: nothing the app shows claims something untrue. That covers a badge nothing grants, a promise in the copy the feature doesn't keep, or a setting that does nothing. Advisory.
 
-**Screenshots.** Every route in the spec's affected-screens list, mobile and desktop, via `scripts/screenshots.mjs`. This is the only real check on whether the interface is any good — taste can't be linted, so a human looks. Batched at feature level, never per slice, so approval is one session rather than fifteen interruptions. Skipped with `run`'s `--no-screenshots` flag — the images aren't written, but `checks/a11y` still runs on the same browser pass (`--no-images`, not a skipped pass).
+**Browser pass.** Every route in the spec's affected-screens list, mobile and desktop, via `scripts/screenshots.mjs`. One pass, two outputs: axe results for `checks/a11y`, and screenshots for `checks/design-quality` to read. The screenshots are input for that check, not something the human reviews — they stay out of the final report. When routes sit behind sign-in, pass `--login <route>` with `FOUND_TEST_EMAIL` and `FOUND_TEST_PASSWORD` set to a test account (STACK.md names the route); without it the script fails any route that redirects to sign-in rather than checking the login page by mistake. `run`'s `--no-screenshots` flag adds `--no-images`: a11y still runs, design-quality is skipped and says so.
 
 **`checks/a11y`** — over the same browser run. Blocking.
 
@@ -31,7 +31,7 @@ While walking it, also check the reverse: nothing the app shows claims something
 
 **`checks/code-quality`** — once, over the full diff, against any coding standards the repo documents, plus Anthropic's `/code-review` plugin for correctness bugs and general simplification/reuse/efficiency. This is the Standards half sitting next to the user-story test's Spec half above — a feature can pass one and fail the other. Breach of a documented standard is blocking; `/code-review` correctness findings follow RULES.md's normal severity scale; its simplification-only findings are advisory.
 
-**`checks/design-quality`** — anti-pattern pass. Advisory. Output lands next to the screenshots so both get reviewed together.
+**`checks/design-quality`** — anti-pattern pass. Advisory. Reads the screenshots from the browser pass.
 
 **`checks/design-system-guard`** — across the whole diff, catching drift the per-slice runs missed. Parked cases from the slices resurface here, either resolved by a later slice or still listed.
 
@@ -53,7 +53,7 @@ Build in Claude Code → review in Codex. Build in Codex → review in Claude Co
 
 ```
 /codex:adversarial-review --base main Read skills/review/SKILL.md in this repo and act as
-the review skill: run the user-story test, capture screenshots, and run the checks in
+the review skill: run the user-story test, the browser pass, and the checks in
 skills/checks/. Report findings in this skill's format.
 ```
 

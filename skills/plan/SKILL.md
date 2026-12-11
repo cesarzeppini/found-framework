@@ -31,7 +31,7 @@ Stage 0 tasks: refactors, renames, extractions, dead code removal, and schema ch
 
 Stage 0 ships no feature behaviour. Its gate is that tests still pass and the app behaves identically.
 
-If the project has no test runner, standing one up is a Stage 0 task — otherwise the slice gates have nothing to run. Same for the screenshot harness if it isn't set up. Check STACK.md before assuming either exists.
+If the project has no test runner, standing one up is a Stage 0 task — otherwise the slice gates have nothing to run. Same for the browser harness review uses (Playwright, axe) if it isn't set up. Check STACK.md before assuming either exists.
 
 A prerequisite from SPEC.md that needs a human's hands — a credential, a third-party account, a dashboard click-through, provisioning only a human should authorise — is a Stage 0 task marked **human-required**, not folded into an ordinary automatable one. Build doesn't attempt these; see `skills/build/references/wizard.md` for what it does instead.
 

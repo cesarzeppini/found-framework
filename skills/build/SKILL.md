@@ -17,7 +17,7 @@ If a prep task makes a call that's hard to reverse, would surprise a reader with
 
 **The gate: tests still pass and the app behaves identically.** If behaviour changed, it wasn't a refactor — revert and recut the task.
 
-If the project has no test runner, standing one up is Stage 0's job; the slice gates have nothing to run otherwise. Same for the screenshot harness if it isn't configured. Stage 0 is sequential throughout.
+If the project has no test runner, standing one up is Stage 0's job; the slice gates have nothing to run otherwise. Same for the browser harness (Playwright, axe) if review's pass needs it and it isn't configured. Stage 0 is sequential throughout.
 
 A task Plan marked **human-required** — a credential, a dashboard click-through, a one-off migration only a human should run — is not attempted and not a retry target. See [`references/wizard.md`](references/wizard.md): generate the setup script it describes, then end the run into the report naming the script's path. This is the unmet-assumption case in RULES.md, not a blocking-gate failure.
 
@@ -69,7 +69,7 @@ Inline security is not an override. It's the floor, and it doesn't need a spec e
 
 ## UI slices
 
-Any slice touching UI also runs `skills/checks/design-system-guard` before its gate. Auto-fixes apply inside the slice. Ambiguous cases don't block — they park and surface in the final report next to the screenshots.
+Any slice touching UI also runs `skills/checks/design-system-guard` before its gate. Auto-fixes apply inside the slice. Ambiguous cases don't block — they park and surface in the final report.
 
 User-facing strings introduced by a slice run through `skills/checks/voice-guard`. Copy that SPEC.md already specifies is used verbatim; the check is for strings the slice had to invent.
 

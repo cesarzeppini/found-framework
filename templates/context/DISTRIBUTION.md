@@ -49,16 +49,6 @@ Who reviews `out/` and approves publication. Name the person per channel where t
 
 Name a **legal approver** too, even though legal isn't a channel above. Amendments in `out/legal/` are drafted automatically and approved one by one — approving the run doesn't approve them — so someone has to be the person who says yes.
 
-## Output format `[ask]`
-
-Whether collateral ships as **branded artifacts** (through `skills/visualize/`) or plain files.
-
-```
-artifacts: <yes/no>
-```
-
-The final report is always an artifact. Changelog lines, social posts and build-in-public updates are always plain — form adds nothing to a sentence in a release note. This setting governs the middle: blog posts and case studies.
-
 ## Remote delivery `[ask]`
 
 Whether the final report is additionally published for remote review, once the Litedrop MCP is live.

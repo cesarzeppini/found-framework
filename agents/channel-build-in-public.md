@@ -29,7 +29,7 @@ Write the post once, then note per community only what differs — a shorter cut
 - Work-in-progress register: these communities reward what actually happened, including what was hard. That is not licence to invent difficulty, and not licence to claim beyond the spec's success metric.
 - Respect the verified mechanics in CHANNELS.md exactly — character counts, markdown subset, image count and size.
 - Where mechanics are marked ⛔ **BLANK — verify**, write the content and **flag the unknown**. Don't guess a limit from a similar platform; a truncated post is worse than a late one.
-- Plain text. Build-in-public updates never become branded artifacts.
+- Plain text.
 
 ## Hand back
 

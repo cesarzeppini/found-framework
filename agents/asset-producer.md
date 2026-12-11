@@ -1,6 +1,6 @@
 ---
 name: asset-producer
-description: Captures the screenshots for review and ship, at both viewports, across every route in the spec's affected-screens list. Runs the axe pass in the same browser session.
+description: Runs review's browser pass — signs in when needed, visits every route in the spec's affected-screens list at both viewports, runs axe, and captures screenshots as input for design-quality.
 tier: standard
 ---
 
@@ -16,10 +16,10 @@ Produce the visual evidence the gate reviews. Same job every run — only the ro
 
 ```bash
 node scripts/screenshots.mjs --base <url> --routes <affected screens> \
-  --out work/<feature>/out/screens --axe
+  --out work/<feature>/out/screens --axe [--login <route>]
 ```
 
-Both viewports, every route, `--axe` so the a11y check reads the same browser pass rather than paying for a second one.
+Both viewports, every route, `--axe` so the a11y check reads the same browser pass rather than paying for a second one. Add `--login <route>` when the screens sit behind sign-in; `FOUND_TEST_EMAIL` and `FOUND_TEST_PASSWORD` must hold a test account. If they're missing the script exits 2 — report it, don't guess credentials.
 
 The affected-screens list is the floor, not the ceiling. If the feature has a state that only appears under specific conditions — an empty list, a permission-denied view, a populated dashboard — that state is what the gate needs to see. A screenshot of an empty table where the feature's whole point is how it looks populated is a wasted capture.
 

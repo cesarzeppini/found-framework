@@ -10,7 +10,7 @@ The history that still constrains the code: what scaffolded it, what was migrate
 
 ## Runtime `[derive]`
 
-Language, framework, versions. Hosting and deploy target. How the app is run locally, including the dev server command and port — `asset-producer` needs this to capture screenshots.
+Language, framework, versions. Hosting and deploy target. How the app is run locally, including the dev server command and port — `asset-producer` needs this for review's browser pass.
 
 ## Data `[derive]`
 
@@ -22,7 +22,7 @@ How authentication works, where sessions live, how authorisation is expressed. W
 
 ## Testing `[derive]`
 
-Test runner, how the suite is invoked, where tests live, what "the full suite" means. Browser/screenshot harness, if configured.
+Test runner, how the suite is invoked, where tests live, what "the full suite" means. Browser harness (Playwright, axe), if configured. If the app has sign-in: the login route review's browser pass should use (e.g. `/login`), and that `FOUND_TEST_EMAIL` / `FOUND_TEST_PASSWORD` in the local env hold a test account — the values never go in this file.
 
 How the local stack is started and reset, for proofs (the security tests that attack it, local only — `skills/checks/security-audit/references/proofs.md`).
 

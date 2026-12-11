@@ -21,7 +21,7 @@ If CHANNELS.md puts links in the first comment, write that comment as a labelled
 - Register comes from BRAND.md's LinkedIn section, not from what LinkedIn posts generally sound like. The platform's default voice is the thing a brand section exists to override.
 - No engagement bait: no "thoughts?", no one-word-per-line ladders, no manufactured lesson.
 - Claims bounded by the spec's success metric.
-- Plain text. Social posts never become branded artifacts.
+- Plain text.
 
 ## Hand back
 

@@ -38,7 +38,6 @@ found/
   skills/                canonical, harness-neutral
     run/                 orchestrator: chains plan → build → review → ship after spec approval
     pre-launch/          whole-product audit before launch, outside the pipeline
-    visualize/           vendored from display-dev/visualize — branded HTML artifacts
     spec/
     plan/
     build/
@@ -180,9 +179,9 @@ Anything ambiguous mid-run is **parked, not asked**: the agent makes the reversi
 
 **"Blocking" never means "waits for a human."** A blocking machine gate (failed test, security finding, a11y hit) makes the run fix it; if it can't after a bounded number of attempts, the run ends early and the final report says where and why. Mid-run, the pipeline either progresses or terminates into the report — it never sits waiting.
 
-The final report = screenshots, parked decisions, audit findings, collateral in out/. One review session on your phone, not fifteen interruptions.
+The final report = parked decisions, audit findings, collateral in out/, as one markdown file. One review session on your phone, not fifteen interruptions.
 
-**Per-run flags** override the default pipeline for one invocation, never a project setting — `context/` is untouched either way. `run`'s frontmatter carries an `argument-hint` so the available flags show up in autocomplete before a run starts, and `/run` with no feature argument prints the same list instead of running. Two exist today: `--no-screenshots` (Review still runs `checks/a11y` against the live pages, just doesn't write the PNGs — see [scripts/screenshots.mjs](scripts/screenshots.mjs)'s `--no-images`) and `--no-distribution` / `--channels=<list>` (Ship's tier × channel fan-out, overridden for this run only — `out/report.html` and legal drafting are unaffected by either). A flag that needs to persist across runs belongs in `context/` instead — a flag is for "not this time," not "not ever."
+**Per-run flags** override the default pipeline for one invocation, never a project setting — `context/` is untouched either way. `run`'s frontmatter carries an `argument-hint` so the available flags show up in autocomplete before a run starts, and `/run` with no feature argument prints the same list instead of running. Two exist today: `--no-screenshots` (Review still runs `checks/a11y` against the live pages but writes no PNGs, so `checks/design-quality` is skipped — see [scripts/screenshots.mjs](scripts/screenshots.mjs)'s `--no-images`) and `--no-distribution` / `--channels=<list>` (Ship's tier × channel fan-out, overridden for this run only — `out/report.md` and legal drafting are unaffected by either). A flag that needs to persist across runs belongs in `context/` instead — a flag is for "not this time," not "not ever."
 
 ---
 
@@ -232,7 +231,7 @@ What keeps the list short is the assumptions section. Anything derived but uncer
 
 **Permissions** — who can see it, who can do it, what happens when someone who can't tries. *Derived from existing auth patterns.*
 
-**Affected screens** — the routes this feature touches. Doubles as the screenshot capture list in Review, so it has to be real route paths. *Derived.*
+**Affected screens** — the routes this feature touches. Doubles as the route list for Review's browser pass, so it has to be real route paths. *Derived.*
 
 **Prerequisites** — third-party accounts, API keys, external dependencies that must exist before work starts. *Derived.*
 
@@ -307,7 +306,7 @@ It reads SPEC.md so it knows what to prepare for, but it ships no feature behavi
 
 **Its gate: tests still pass and the app behaves identically.** If behaviour changed, it wasn't a refactor.
 
-If the project has no test runner, standing one up is Stage 0's job — otherwise the slice gates have nothing to run. Same for Playwright if screenshots aren't set up.
+If the project has no test runner, standing one up is Stage 0's job — otherwise the slice gates have nothing to run. Same for Playwright and axe if review's browser pass isn't set up.
 
 **Some prerequisites need a human, not an agent** — a credential, a third-party account, a dashboard click-through, a one-off production migration nobody wants run unattended. Plan tags these Stage 0 tasks **human-required** rather than folding them into an automatable one. Build doesn't attempt them and doesn't spend the bounded retry budget on them — this is the unmet-assumption case in RULES.md, not a failing gate. Instead it generates a small interactive script (`skills/build/references/wizard.md`, template at `wizard-template.sh`) that walks the human through the exact steps — opens the right URL, asks for the value, writes it to `.env` or a CI secret — written to `work/<feature>/wizard-<slug>.sh`, disposable unless the human asks to keep it. The run ends into the report naming the script; re-invoking build resumes Stage 0 once the human has run it.
 
@@ -325,7 +324,7 @@ A failing slice blocks the next one. Sequential by default. Parallelism only whe
 
 RULES.md's three bounded fix attempts say *how many*; `skills/build/references/diagnosing-failures.md` says how to spend them — confirm and minimise before the first attempt, rank falsifiable hypotheses, spend each attempt on the next untested one rather than a variation of the last. If all three are spent and the slice is still red, the report carries the ranked hypotheses and what each attempt showed, not just the final error — otherwise whoever picks this up next starts from hypothesis one again.
 
-UI-touching slices also run `checks/design-system-guard`. Auto-fixes apply inside the slice; ambiguous cases don't block — they're parked and surface in the final report next to the screenshots.
+UI-touching slices also run `checks/design-system-guard`. Auto-fixes apply inside the slice; ambiguous cases don't block — they're parked and surface in the final report.
 
 #### The minimum-viable rule
 
@@ -354,12 +353,12 @@ Two levels:
 **End of feature** — the full pass:
 
 - User-story test. Does the whole feature work the way a user experiences it, not just the way the tests do.
-- Screenshots of every route in the spec's affected-screens list. Playwright, mobile and desktop. This is the only real check on whether the interface is any good — taste can't be linted, so a human looks. Batched at feature level, not per slice, so approval isn't fifteen interruptions a day. Skippable per run with `--no-screenshots` (see "Per-run flags" above) — `checks/a11y` keeps running regardless, since it doesn't depend on the images existing.
+- One browser pass over every route in the spec's affected-screens list, Playwright, mobile and desktop. When routes sit behind sign-in it signs in once with a test account from `FOUND_TEST_EMAIL` / `FOUND_TEST_PASSWORD` (`--login <route>`), and any route that still redirects fails loudly rather than auditing the login page. The pass feeds two checks: axe for `checks/a11y`, which needs no images, and screenshots for `checks/design-quality`. Screenshots are that check's input only — they don't go in the human report, because a gallery is the part of a report nobody acts on. `--no-screenshots` keeps a11y and skips design-quality.
 - `checks/a11y` — axe-core over the same Playwright run. Blocking.
 - `checks/security-audit` — once, reading the security surface plus the full diff. Blocking; unresolvable high-severity findings end the run into the final report.
 - `checks/compliance` — once, alongside the security audit. Reads the compliance surface plus the diff and reports which legal documents are affected and why. Advisory as a check; its consequences land in Ship.
 - `checks/code-quality` — once, over the full diff. The Standards half next to the user-story test's Spec half above — a feature can pass one and fail the other. Breach of a documented repo standard is blocking; a fixed smell baseline on top is judgment, never blocking.
-- `checks/design-quality` — anti-pattern pass. Advisory, output next to the screenshots so both get reviewed together.
+- `checks/design-quality` — anti-pattern pass. Advisory; reads the screenshots so the human doesn't have to.
 - `checks/design-system-guard` across the whole diff, catching drift the per-slice runs missed. Fully automated; parked cases from the slices resurface here, resolved or listed for the final report.
 
 The checks read the same diff independently, so they run in parallel — one subagent each.
@@ -416,21 +415,13 @@ Ship is the one stage with fixed agents, one per channel: linkedin, twitter, blo
 
 Each is thin: point at the channel's section in BRAND.md and its mechanics in CHANNELS.md, state the output shape. The knowledge stays in context/; the agent file is a wrapper. Adding a channel is one small file plus a line in DISTRIBUTION.md.
 
-The same logic covers a few other recurring jobs — the end-of-feature reviewer, the screenshot producer, the changelog/manifest writer. Same work every time, so defined once.
+The same logic covers a few other recurring jobs — the end-of-feature reviewer, the browser-pass producer, the changelog/manifest writer. Same work every time, so defined once.
 
 **The rule:** if the job is identical on every feature, define it. If it's shaped by the spec, spawn it at runtime. Building is always the second kind.
 
-#### Branded artifacts — visualize
-
-Ship uses the vendored `skills/visualize/` (display-dev's skill, used as-is) for outputs that deserve form: the final report, and milestone-tier collateral like case studies. Changelog lines and social posts stay plain text.
-
-Setup, once per project: run visualize's `teach` step against the project. It walks the codebase and live site and writes its capture into a dedicated **Artifacts section of DESIGN.md** (plus tokens.css if missing) — so the skill gets exactly the input it was built to consume, and the hand-written parts of DESIGN.md stay separate from the taught parts. Re-run teach when the visual identity changes.
-
-DISTRIBUTION.md says per project whether outputs ship as branded artifacts or plain files.
-
 #### out/
 
-One file per channel, predictable names, plus `manifest.md` listing what was generated and why. Approval is a folder scan, not a hunt. Screenshots in `out/screens/`.
+One file per channel, predictable names, plus `manifest.md` listing what was generated and why. Approval is a folder scan, not a hunt. Review's screenshots sit in `out/screens/` as design-quality input; they're not part of the report.
 
 **`out/rollout.md`** lists the steps a person takes to put the feature live, in order: env vars, migrations and what they depend on, third-party settings, what to remove, a final check on production. It's read from the diff, it isn't a channel, and it's written only when there are steps. Its steps go in the final report's Needs you section, so nothing required to go live is missed before deploying.
 
@@ -453,9 +444,9 @@ Legal documents are just pages — markdown or whatever the project already uses
 
 #### The final report
 
-Ship's last act writes `out/report.html` — one self-contained HTML file with the manifest, screenshots, parked decisions and audit findings inline, generated through visualize so it's branded. Claude Code surfaces it when the run ends; open it, review, approve.
+Ship's last act writes `out/report.md` — one plain markdown file with parked decisions, audit findings and the manifest. Plain on purpose: it reads on a phone, in an editor or in a diff, with nothing to render. Claude Code surfaces it when the run ends; open it, review, approve.
 
-**Remote delivery — via Litedrop, pending its MCP launch.** Once the Litedrop MCP is live, Ship additionally publishes the report through it and returns a link for phone review. Until then, the local report.html is the whole delivery.
+**Remote delivery — via Litedrop, pending its MCP launch.** Once the Litedrop MCP is live, Ship additionally publishes the report through it and returns a link for phone review. Until then, the local report.md is the whole delivery.
 
 ---
 
@@ -588,7 +579,7 @@ The tier→model table in CLAUDE.md (and AGENTS.md for other harnesses) is **wri
 
 No builder role files. When a skill reaches parallel build work, it says so, and each subagent receives a task package that *is* its role for that run.
 
-Predefined agents exist, but only for jobs that are identical on every feature — the Ship channel writers, the finish reviewer, the screenshot producer, the documenter. See Ship.
+Predefined agents exist, but only for jobs that are identical on every feature — the Ship channel writers, the finish reviewer, the browser-pass producer, the documenter. See Ship.
 
 The task package is therefore the important artifact and has to be self-contained:
 
@@ -669,7 +660,7 @@ All of it happens inside Claude Code (desktop app — it runs the folder and sym
 
 Create an empty folder, `git init` it (Claude Code can do this), drop this file and the design-system-guard-v2 folder into it, commit. Commit again after every generated skill in step 2 — the history is the rollback when a later edit makes a skill worse. Prompt:
 
-> Read ARCHITECTURE.md. Scaffold the framework repo exactly as §Framework repo layout describes — folders, symlink, RULES.md, CLAUDE.md, AGENTS.md stubs. Move design-system-guard into skills/checks/. Clone https://github.com/display-dev/visualize into skills/visualize/ — the only skill that is downloaded rather than generated.
+> Read ARCHITECTURE.md. Scaffold the framework repo exactly as §Framework repo layout describes — folders, symlink, RULES.md, CLAUDE.md, AGENTS.md stubs. Move design-system-guard into skills/checks/.
 
 ### Step 2 — generate the skills
 
@@ -683,7 +674,7 @@ Review each skill like a spec. This is where the doc's decisions either land in 
 
 Open the pilot project's repo in Claude Code. Link the framework (submodule or copy), symlink `.claude/skills`. Prompt:
 
-> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. Then run visualize's teach step and write its capture into the Artifacts section of DESIGN.md. One file at a time.
+> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. One file at a time.
 
 ### Step 4 — first spec, real feature
 
