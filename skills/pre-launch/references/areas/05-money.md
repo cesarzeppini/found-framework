@@ -3,6 +3,7 @@
 **Reuses** security-audit's "never trust the client" rule.
 
 - **The amount and currency come from the server**, from stored prices. The browser never sends a price that gets charged. `[payments]` Prove: change the amount in the request.
+- **Card numbers never touch your database.** The payment provider holds them. `[payments]`
 - **Amounts are stored as whole minor units** (cents) or exact decimals, never floating-point numbers. `[payments]`
 - **Every paid feature is checked on the server.** A common vibe-coding hack is opening the browser console, setting your own plan to "pro", and getting it for free. `[payments]` Prove: unlock a paid feature by changing your own plan or credits.
 - **Only a verified webhook decides that a payment succeeded**, never the browser's redirect. `[payments]`

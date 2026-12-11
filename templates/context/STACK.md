@@ -76,6 +76,17 @@ Which of `skills/checks/` run on this project, and any project-specific configur
 
 What "secure by default" means on this stack, concretely: RLS on every new table, parameterised queries only, auth required on new routes unless stated, validation at the boundary, secrets in the environment.
 
+Plus the project's own rules, settled once before building, in writing:
+
+- **Who signs in:** each type of account (clients, team, admin), with its own sign-in.
+- **Permissions table:** what each type can see and do, and who can change that.
+- **Sessions:** idle time before automatic sign-out.
+- **Data:** what personal data is kept, why, for how long, and when it's deleted.
+- **Where data lives:** database region, and which countries' laws apply.
+- **Payments:** card numbers held by the payment provider, never stored here.
+
+Write `none` for any that don't apply. Spec asks for these the first time it runs on a project where they're missing.
+
 The builder applies these inline as it goes. They are the floor, not overrides — they need no spec entry to justify them.
 
 ## Legal documents `[ask]`

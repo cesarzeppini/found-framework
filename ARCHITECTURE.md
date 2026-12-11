@@ -337,6 +337,8 @@ Exceptions are the overrides listed in SPEC.md. Anything not listed there is min
 
 #### Security applied inline
 
+**Project rules are settled before the first build.** STACK.md's Baseline security rules also hold the project's own answers: who signs in, a permissions table, session idle time, what data is kept and for how long, where it lives, and that card numbers stay with the payment provider. Spec asks for them once, the first time they're missing, so every build applies them and every review checks them. Adopted from Aprendio's "Five documents before you vibe code" (2026): get these answers in writing before anyone builds.
+
 Not everything waits for the audit. RLS on a new table is cheap during the slice that creates it and expensive to retrofit once data and code depend on it. The builder applies the obvious ones as it goes — RLS on tables it creates, parameterised queries, auth on new routes — using the baseline rules in STACK.md. The end-of-feature audit is the net, not the only line.
 
 ---
