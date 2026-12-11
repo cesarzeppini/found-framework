@@ -38,6 +38,8 @@ Check before starting:
 - no open question in it is marked blocking
 - `context/` exists, with at least COMPANY.md, PRODUCT.md and STACK.md — the core. BRAND.md, CHANNELS.md and DISTRIBUTION.md are marketing and optional; DESIGN.md and tokens.css are needed once the product has UI
 
+**Framework version.** STACK.md's `found:` line records the framework version the project was set up or last checked against. Compare it with this framework's version (`.claude-plugin/plugin.json`). Different: don't stop — run on the current framework, and put one line in the report's "Decided without asking": `project on Found <old>, ran on <new> — see CHANGELOG.md`, with the CHANGELOG entries in between summarised in a line or two. Updating the `found:` line is the human's call, never the run's. Missing: write nothing, and say in the report that the project has no version recorded.
+
 A missing `context/` is not something to invent your way around. Report it and stop — every downstream judgment calibrates against those files.
 
 ## The two stops
@@ -97,7 +99,7 @@ A finished run (`ship done`) doesn't restart on its own: `/run <feature>` points
 
 **Plan** — reasoning tier. SPEC.md → tasks.md, feature tier tagged, effort ceiling written back to the spec. Blocking open questions stop here.
 
-**Build** — standard tier. Stage 0 prep, then slices in order, each gated on implement → test → full suite. A failing slice blocks the next; bounded fix attempts, then terminate into the report.
+**Build** — standard tier. Stage 0 prep, then slices in order, each gated on implement → test → fast tests, with the full suite at set points. A failing slice blocks the next; bounded fix attempts, then terminate into the report.
 
 **Review** — reasoning tier, in the other harness where the MCP link exists, otherwise same harness with the fallback noted. User-story test, the browser pass, then the six checks in parallel. Blocking findings go back to build for the retry limit.
 
