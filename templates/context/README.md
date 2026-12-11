@@ -16,11 +16,17 @@ Every section carries one:
 
 Delete the markers and the guidance lines when writing a project's real file. What's left is the file.
 
-## Two tiers
+## Core and marketing
 
-**Company-level** — COMPANY.md, BRAND.md, CHANNELS.md. Written once and shared across that company's projects.
+**Core — needed to run the pipeline:** COMPANY.md, PRODUCT.md, STACK.md. Add DESIGN.md and tokens.css once the product has UI. GLOSSARY.md is optional and grows as terms appear.
 
-**Project-level** — PRODUCT.md, DESIGN.md, tokens.css, STACK.md, DISTRIBUTION.md, GLOSSARY.md. Per product.
+**Marketing — optional:** BRAND.md, CHANNELS.md, DISTRIBUTION.md. Only for projects that want collateral (blog, social, email, case studies). Without DISTRIBUTION.md, Ship writes the core outputs only — changelog, report, rollout, legal — and the setup interview doesn't ask about voice or channels. Add the three files later to turn marketing on.
+
+## Company and project
+
+**Company-level** — COMPANY.md, and BRAND.md and CHANNELS.md if marketing is on. Written once and shared across that company's projects.
+
+**Project-level** — PRODUCT.md, DESIGN.md, tokens.css, STACK.md, GLOSSARY.md, and DISTRIBUTION.md if marketing is on. Per product.
 
 "Company" means *that project's company*. A client's COMPANY.md describes the client, not you.
 
@@ -39,5 +45,5 @@ BRAND.md and DESIGN.md both sound like "brand". Line one of each states the boun
 
 Two files are consumed by scripts, so their structure is load-bearing:
 
-- `BRAND.md` — the **banned words table** is parsed by `scripts/prose-lint.mjs`. It needs a heading containing "banned" followed by a `| word | why | use instead |` table.
+- `BRAND.md` (marketing, optional) — the **banned words table** is parsed by `scripts/prose-lint.mjs`. It needs a heading containing "banned" followed by a `| word | why | use instead |` table.
 - `STACK.md` — the **`components:`** key is read by `design-system-guard`, which builds its approved list from `@approved` markers in those files. `tokens.css` is parsed for the token allowlist.

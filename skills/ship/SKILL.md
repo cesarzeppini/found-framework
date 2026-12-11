@@ -9,19 +9,27 @@ Fan out from the merged SPEC.md and the diff. Light tier for copy work. Everythi
 
 Ship writes files. It never posts, sends, or publishes anything — the gate is between `out/` and publish, and it is a human's.
 
+## Core and marketing
+
+Ship has two parts.
+
+**Core — every run:** the changelog entry, `manifest.md`, `rollout.md` when there are steps, legal drafts when compliance flagged a document, skill proposals, and the final report. A record of what shipped and what it takes to go live, not promotion.
+
+**Marketing — only when `context/DISTRIBUTION.md` exists:** every other channel (blog, email, social, case study, build-in-public, video script), read against BRAND.md and CHANNELS.md. No DISTRIBUTION.md means marketing is off: no channel files, no questions about voice or channels, and the manifest says `marketing: off (no DISTRIBUTION.md)` in one line. Adding the file later turns it on; nothing else changes.
+
 ## Tier × channel
 
 Not every change earns a blog post. Plan already tagged the feature tier; `context/DISTRIBUTION.md` says which channels are on for this product.
 
 | Tier | Produces |
 |---|---|
-| fix | changelog line |
+| fix | changelog line (core) |
 | feature | changelog, email update, social posts |
 | milestone | all of the above, plus blog post, **case study**, video script, build-in-public profile update |
 
-**Produce exactly the intersection** of the tier's list and the channels DISTRIBUTION.md has switched on. No human deciding "is this blog-worthy" each time — the rule is written once per project. A channel that's off produces nothing, silently; a channel that's on but has no section in BRAND.md is a finding for the report, not a guess at the voice.
+**Produce exactly the intersection** of the tier's list and the channels DISTRIBUTION.md has switched on. The changelog is core and always produced; DISTRIBUTION.md governs the rest. No human deciding "is this blog-worthy" each time — the rule is written once per project. A channel that's off produces nothing, silently; a channel that's on but has no section in BRAND.md is a finding for the report, not a guess at the voice.
 
-`run`'s `--no-distribution` flag skips this fan-out entirely for one invocation, without touching DISTRIBUTION.md; `--channels=<list>` overrides which channels count as "on" for that invocation, still intersected with the tier. Neither flag touches `out/report.md` or legal drafting — see below, legal is never toggleable.
+`run`'s `--no-distribution` flag skips the marketing fan-out for one invocation, without touching DISTRIBUTION.md; `--channels=<list>` overrides which channels count as "on" for that invocation, still intersected with the tier. Neither flag touches the core outputs — changelog, `out/report.md`, legal drafting — see below, legal is never toggleable.
 
 ## What the copy may claim
 
@@ -29,7 +37,7 @@ The spec's success metric is the ceiling. Collateral may describe what shipped a
 
 Read the diff, not just the spec — the spec is intent, and what shipped is sometimes narrower. Copy describing the intent rather than the code is how a changelog ends up lying.
 
-All copy runs through `skills/checks/voice-guard` before it lands.
+All copy runs through `skills/checks/voice-guard` before it lands — against BRAND.md when it exists, a clarity pass when it doesn't.
 
 ## Channel agents
 

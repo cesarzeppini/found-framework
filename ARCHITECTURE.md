@@ -108,6 +108,8 @@ Operating rules live once in RULES.md. CLAUDE.md and AGENTS.md are short pointer
 
 Two tiers. Company-level files are written once and shared. Project-level files are per product.
 
+**Core and marketing cut across both.** The core — COMPANY.md, PRODUCT.md, STACK.md, plus DESIGN.md and tokens.css once there's UI — is what the pipeline needs to build. BRAND.md, CHANNELS.md and DISTRIBUTION.md are marketing, and optional: a project that only wants software built never writes them and is never asked about voice or channels. The switch is the file, not a setting: no DISTRIBUTION.md means Ship writes only its core outputs (changelog, report, rollout, legal drafts) and voice-guard falls back to a clarity pass on UI text. The changelog is core, because it records what shipped rather than promoting it.
+
 ### Company-level
 
 **COMPANY.md** — who we are and what we can sustain. Team size, who works on product, resources, stage, user numbers, traffic, current infrastructure. Plain facts, not aspirations.
@@ -401,7 +403,7 @@ Not every change earns a blog post. DISTRIBUTION.md defines three tiers:
 | Feature | changelog, email update, social posts |
 | Milestone | all of the above, plus blog post, case study, video script, build-in-public profile update |
 
-Plan already knows the size of what's being built, so it tags the tier. Ship produces exactly the intersection of tier and the channels DISTRIBUTION.md has switched on. No human deciding "is this blog-worthy" each time — the rule is written once per project. Overridable per run with `--no-distribution` or `--channels=<list>` (see "Per-run flags" above), without editing DISTRIBUTION.md.
+Marketing is optional — without DISTRIBUTION.md none of this fan-out happens and Ship writes only the core outputs (changelog, report, rollout, legal), see "Core and marketing" above. Plan already knows the size of what's being built, so it tags the tier. Ship produces exactly the intersection of tier and the channels DISTRIBUTION.md has switched on. No human deciding "is this blog-worthy" each time — the rule is written once per project. Overridable per run with `--no-distribution` or `--channels=<list>` (see "Per-run flags" above), without editing DISTRIBUTION.md.
 
 Possible outputs across tiers: changelog, blog post, case study, LinkedIn post, build-in-public update, Twitter post, YouTube video script, email update.
 

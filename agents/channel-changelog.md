@@ -1,12 +1,12 @@
 ---
 name: channel-changelog
-description: Writes the changelog entry for a shipped feature. Runs on every tier — the only channel that does.
+description: Writes the changelog entry for a shipped feature. Core, not marketing — runs on every tier, with or without DISTRIBUTION.md.
 tier: light
 ---
 
 # Changelog
 
-**Read:** `context/BRAND.md` → changelog section, for register. `context/CHANNELS.md` → changelog mechanics. `SPEC.md` for intent, and the diff for what actually shipped.
+**Read:** `context/BRAND.md` → changelog section, for register, and `context/CHANNELS.md` → changelog mechanics, when they exist. Without them, write plain and factual: the user's words, no adjectives selling it. `SPEC.md` for intent, and the diff for what actually shipped.
 
 **Write:** `work/<feature>/out/changelog.md`
 
