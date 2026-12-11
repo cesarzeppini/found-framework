@@ -17,7 +17,7 @@ ARCHITECTURE.md's build order has five steps. **Steps 1–2 built this framework
 ## What's here
 
 ```
-skills/     run, spec, plan, build, review, ship, pre-launch + checks/ (7) + vendored visualize
+skills/     run, spec, plan, build, review, ship, pre-launch + checks/ (7)
 agents/     11 predefined — 8 channel writers, finish-reviewer, asset-producer, documenter
 scripts/    prose-lint, screenshots, spec-no-code
 templates/  context/ — one template per project context file, + ADR-FORMAT.md
@@ -56,7 +56,7 @@ Kept here only for projects that haven't migrated yet. New projects should use t
 
 **1 — Set up the project.** Once per project.
 
-> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. Then run visualize's teach step and write its capture into the Artifacts section of DESIGN.md. One file at a time.
+> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. One file at a time.
 
 This produces `context/` — the project's facts. Everything downstream calibrates against it, so answer the interview honestly, especially COMPANY.md's team size and user numbers: they're what stop the pipeline building infrastructure for forty users that a team of two then maintains.
 
@@ -86,8 +86,7 @@ Everything lands in `work/<feature>/out/`, unpublished:
 out/
   changelog.md blog.md linkedin.md twitter.md email.md …   one file per channel
   manifest.md          what was generated, and what wasn't — with the reason
-  report.html          ← open this
-  screens/             screenshots, every affected route, mobile + desktop
+  report.md            ← open this
   legal/               amendment drafts, when the feature touched a legal document
   skill-proposals/     proposed framework improvements from this run
 ```
@@ -96,7 +95,7 @@ Which channels appear is the intersection of the feature tier (fix / feature / m
 
 ### Approval — human stop two
 
-Open `out/report.html`. It leads with the two sections that need you:
+Open `out/report.md`. It leads with the two sections that need you:
 
 1. **Needs you** — blocked items, questions, anything that survived its fix attempts
 2. **Decided without asking** — parked decisions with their alternatives, assumptions, anything invented
@@ -137,7 +136,7 @@ Skills are edited in place. No compilation, no generated copies, nothing to keep
 
 ## Requirements
 
-Node 18+ for the scripts. Playwright and `@axe-core/playwright` are needed for screenshots and the a11y check — standing them up in a project is Stage 0's job, not yours. Scripts exit `2` when a harness is missing and `1` for real findings, so setup failures never look like clean runs.
+Node 18+ for the scripts. Playwright and `@axe-core/playwright` are needed for review's browser pass (a11y, plus screenshots that only design-quality reads). For screens behind sign-in, set `FOUND_TEST_EMAIL` and `FOUND_TEST_PASSWORD` to a test account — standing them up in a project is Stage 0's job, not yours. Scripts exit `2` when a harness is missing and `1` for real findings, so setup failures never look like clean runs.
 
 **One more Claude Code plugin**, installed once per machine/environment alongside found itself:
 

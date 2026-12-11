@@ -30,7 +30,6 @@ The problem section does the work: a case study that opens on the solution reads
 - A destination whose mechanics are marked ⛔ **BLANK — verify** in CHANNELS.md: produce the trim, but **do not guess the limit**. Flag it and let the other destinations ship.
 - No client or customer named unless SPEC.md or CHANNELS.md names them. Clutch in particular may require a verified client review before publishing — that's a human's to obtain, never something to assert.
 - Claims bounded by the spec's success metric.
-- Ships as a branded artifact when DISTRIBUTION.md says so.
 
 ## Hand back
 

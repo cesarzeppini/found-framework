@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Fans out from the merged spec and diff into per-channel collateral in work/<feature>/out/, producing exactly the intersection of the feature tier and the channels DISTRIBUTION.md has switched on. Light tier for copy. Ends by writing out/report.html through visualize — the human gate sits between out/ and publish. Triggers after review passes.
+description: Fans out from the merged spec and diff into per-channel collateral in work/<feature>/out/, producing exactly the intersection of the feature tier and the channels DISTRIBUTION.md has switched on. Light tier for copy. Ends by writing out/report.md — the human gate sits between out/ and publish. Triggers after review passes.
 ---
 
 # Ship
@@ -21,7 +21,7 @@ Not every change earns a blog post. Plan already tagged the feature tier; `conte
 
 **Produce exactly the intersection** of the tier's list and the channels DISTRIBUTION.md has switched on. No human deciding "is this blog-worthy" each time — the rule is written once per project. A channel that's off produces nothing, silently; a channel that's on but has no section in BRAND.md is a finding for the report, not a guess at the voice.
 
-`run`'s `--no-distribution` flag skips this fan-out entirely for one invocation, without touching DISTRIBUTION.md; `--channels=<list>` overrides which channels count as "on" for that invocation, still intersected with the tier. Neither flag touches `out/report.html` or legal drafting — see below, legal is never toggleable.
+`run`'s `--no-distribution` flag skips this fan-out entirely for one invocation, without touching DISTRIBUTION.md; `--channels=<list>` overrides which channels count as "on" for that invocation, still intersected with the tier. Neither flag touches `out/report.md` or legal drafting — see below, legal is never toggleable.
 
 ## What the copy may claim
 
@@ -41,13 +41,9 @@ Each agent is thin: it points at the channel's section in BRAND.md and its mecha
 
 Channels have no dependency on each other, so **they can all run in parallel** — one subagent per channel, the pipeline's biggest parallelism win. A harness without subagents runs them in order.
 
-## Branded artifacts
+## Format
 
-`skills/visualize/` (vendored, used as-is) produces the outputs that deserve form: the final report, and milestone-tier collateral like case studies. Changelog lines, social posts and build-in-public updates stay plain text — form adds nothing to a sentence that goes in a release note.
-
-DISTRIBUTION.md says per project whether outputs ship as branded artifacts or plain files.
-
-Setup, once per project: run visualize's `teach` step against the project. It walks the codebase and live site and writes its capture into a dedicated **Artifacts section of DESIGN.md** (plus tokens.css if missing), so the skill gets the input it was built to consume and the hand-written parts of DESIGN.md stay separate from the taught parts. Re-run teach when the visual identity changes.
+Everything Ship writes is plain markdown — collateral and the final report alike. Where a channel needs a designed version, a person makes it from the markdown; Ship doesn't render.
 
 ## out/
 
@@ -60,8 +56,8 @@ out/
   build-in-public.md     update post, plus profile changes at milestone
   video-script.md
   manifest.md          what was generated and why, what was skipped and why
-  report.html          the final report
-  screens/             screenshots from review
+  report.md            the final report
+  screens/             review's screenshots — design-quality input, not part of the report
   rollout.md           steps a person takes to put this live — only when there are any
   legal/               amendment drafts — gated separately, see below
   skill-proposals/     proposed skill changes and LESSONS.md observations
@@ -128,19 +124,19 @@ Markdown, or whatever the project already uses. Approving a draft means replacin
 
 ## The final report
 
-Ship's last act writes `out/report.html`: one self-contained file, generated through visualize so it's branded.
+Ship's last act writes `out/report.md`: one plain markdown file. Plain on purpose — it reads anywhere, on a phone or in a diff, and needs no renderer.
 
 The run skill owns what goes in it and hands it over in five sections; Ship's job is rendering them in that order, because the order is the point. **Decisions, not activity** — see RULES.md.
 
 1. **Needs you** — early termination, blocked items as questions, blocking findings that survived their attempts, every `@approved` marker added during the run, and the rollout steps from `out/rollout.md` when it exists.
 2. **Decided without asking** — parked decisions with alternatives, assumptions, anything invented, anything changed in the existing setup, contradictions found, and where a stage would argue with the spec.
 3. **Findings** — check results, severity marked, one line per check including the clean ones.
-4. **Produced** — acceptance criteria met, screenshots inline per route and viewport, collateral linked from the manifest.
+4. **Produced** — acceptance criteria met, collateral linked from the manifest.
 5. **Component registry** — approved components, then unmarked ones that are in use with their import counts, then a count of unmarked-and-unimported. Whole codebase, not this run's diff.
 6. **Approve individually** — legal amendments from `out/legal/`, visibly separate from the run approval, then skill proposals and LESSONS.md observations.
 
-Render sections 1 and 2 first and in full. They're the ones a person reads on a phone in a queue, and everything below them is reference — a report that opens on a screenshot gallery has buried its own reason for existing.
+Render sections 1 and 2 first and in full. They're the ones a person reads on a phone in a queue, and everything below them is reference — a report that opens on a list of what was produced has buried its own reason for existing.
 
 One review session. Everything the run decided without asking is in this file — that's the trade for not being interrupted fifteen times.
 
-**Remote delivery — via Litedrop, pending its MCP launch.** Once the Litedrop MCP is live, Ship additionally publishes the report through it and returns a link for phone review. Until then, the local `report.html` is the whole delivery.
+**Remote delivery — via Litedrop, pending its MCP launch.** Once the Litedrop MCP is live, Ship additionally publishes the report through it and returns a link for phone review. Until then, the local `report.md` is the whole delivery.

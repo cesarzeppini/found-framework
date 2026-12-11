@@ -23,7 +23,6 @@ Close on what the reader can do next, once.
 - The spec's success metric is the ceiling on claims. On the day of shipping there are no results yet; write about the problem and the change, not the outcome.
 - Never invent quotes, customers, or numbers. If the post seems to need a customer voice, that's a finding for the report.
 - No implementation detail the reader can't act on. This is not an engineering write-up unless BRAND.md says the blog is one.
-- Milestone tier ships this as a branded artifact when DISTRIBUTION.md says so.
 
 ## Hand back
 

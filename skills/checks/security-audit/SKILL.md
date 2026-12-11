@@ -64,7 +64,7 @@ Thresholds and the retry limit come from RULES.md. This check keeps security's c
 | Severity | Meaning | Handling |
 |---|---|---|
 | high | Exploitable now, or exposes data | The blocking tier, per RULES.md. Survives its attempts → the run ends into the report. |
-| medium | Real weakness needing a precondition | Park, per RULES.md. Fix in place if unambiguous. |
+| medium | Real weakness needing a precondition | Park, per RULES.md. Review writes no code — name the fix so build can apply it. |
 | low | Hardening, defence in depth | Park. Never blocks. |
 
 Give each finding an id (`references/finding-ids.md` at the repo root), which its proof and fix reuse. Report findings in this vocabulary rather than translating them, so a finding stays greppable against the tools and advisories that use it.

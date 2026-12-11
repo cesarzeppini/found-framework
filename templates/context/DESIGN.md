@@ -36,16 +36,3 @@ The authoritative list is whichever components carry an `@approved` marker — s
 
 Icon set, stroke weight, sizing. Illustration or photography style, if any.
 
----
-
-## Artifacts `[derive]`
-
-> **Written by visualize's `teach` step. Do not hand-edit.**
->
-> Everything above this line is hand-written and durable. Everything below is captured, and is replaced wholesale when teach re-runs — so keeping them separate is what stops a re-run overwriting decisions somebody made deliberately.
-
-Run teach once per project, and again whenever the visual identity changes. It walks the codebase and the live site and writes its capture here, plus `tokens.css` if that file is missing.
-
-Ship reads this section when producing branded artifacts — the final report, and milestone collateral like case studies.
-
-`<teach output goes here>`

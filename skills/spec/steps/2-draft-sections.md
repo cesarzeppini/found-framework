@@ -16,7 +16,7 @@ Write all of these, in this order.
 
 **Permissions** — who can see it, who can do it, and what happens when someone who can't tries. *Derived from existing auth patterns.*
 
-**Affected screens** — the real route paths this feature touches. Doubles as the screenshot capture list in Review, so the paths must be real. *Derived.*
+**Affected screens** — the real route paths this feature touches. Doubles as the route list for Review's browser pass, so the paths must be real. *Derived.*
 
 **Prerequisites** — third-party accounts, API keys, external dependencies that must exist before work starts. *Derived.*
 

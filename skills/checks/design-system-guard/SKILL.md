@@ -180,7 +180,9 @@ Its tests live beside it — `node --test skills/checks/design-system-guard/scri
 - hex or non-token color utility on a plain element → the semantic token that matches (`bg-primary`, `text-muted-foreground`, `border-border`)
 - duplicate local component with an exact `@approved` equivalent → the approved component
 
-**Do not touch — park instead** when intent is unclear: a custom component with no close equivalent, an appearance override on an approved component (no variant covers the need — whether the class is a raw color or a token), or a genuinely new component need. Guessing here either destroys intentional work or silently approves drift. State the alternative when parking: "no variant for a recessed surface on `Card` — add `variant=\"muted\"`, or keep as-is?" Parked items don't halt the slice — they go in the report block and surface in the final report next to the screenshots.
+Those fixes happen inside build slices only. At review this check writes no code: the same hits are reported as findings and go back to build.
+
+**Do not touch — park instead** when intent is unclear: a custom component with no close equivalent, an appearance override on an approved component (no variant covers the need — whether the class is a raw color or a token), or a genuinely new component need. Guessing here either destroys intentional work or silently approves drift. State the alternative when parking: "no variant for a recessed surface on `Card` — add `variant=\"muted\"`, or keep as-is?" Parked items don't halt the slice — they go in the report block and surface in the final report.
 
 ## Report
 

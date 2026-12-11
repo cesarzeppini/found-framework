@@ -1,6 +1,6 @@
 ---
 name: design-quality
-description: Advisory anti-pattern pass at end of feature, reading the screenshots rather than the code. Catches what compiles, passes the design system and still reads badly — unconsidered states, hierarchy, density, copy in situ. Never blocks; output lands next to the screenshots so both get reviewed together at the gate. Triggers during review, after the screenshots are captured.
+description: Advisory anti-pattern pass at end of feature, reading the screenshots rather than the code. Catches what compiles, passes the design system and still reads badly — unconsidered states, hierarchy, density, copy in situ. Never blocks; the screenshots are this check's input only and never reach the human report. Triggers during review, after the browser pass. Skipped, and reported as skipped, when the run used --no-screenshots.
 ---
 
 # design-quality
@@ -21,7 +21,7 @@ A detector here would re-grade what's already graded and go quiet on the rest, a
 
 Work from `out/screens/` — both viewports, every route in the spec's affected-screens list — not from the code. The rendered result is the thing users get, and problems here are mostly invisible in a diff.
 
-Output lands next to the screenshots so the human reviews both together at the gate, in one pass.
+The screenshots are for you, not the human. Your findings go in the final report; the images don't.
 
 ## Anti-patterns
 
@@ -41,9 +41,9 @@ Output lands next to the screenshots so the human reviews both together at the g
 
 ## How to report
 
-**Report decisions, not activity** (RULES.md): findings, not the screens you looked at or the passes you made. An advisory check is the easiest place in the pipeline to pad a report with observations nobody can act on, and padding here costs more than elsewhere — this output sits next to the screenshots, where a skimming gate misses the blocking findings too.
+**Report decisions, not activity** (RULES.md): findings, not the screens you looked at or the passes you made. An advisory check is the easiest place in the pipeline to pad a report with observations nobody can act on, and padding here costs more than elsewhere — this output sits in the same Findings section as the blocking checks, where a skimming reader misses those too.
 
-Advisory means **specific**, not soft. A finding a human can't act on in one read is noise, and noise next to screenshots is how a gate starts skimming.
+Advisory means **specific**, not soft. A finding a human can't act on in one read is noise, and noise in the report is how a reader starts skimming.
 
 Each finding: the route, the viewport, what's wrong, and what would fix it. Rank by how much the fix improves the screen, so the gate can stop reading partway down and still have seen the ones that matter.
 

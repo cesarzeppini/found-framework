@@ -21,7 +21,7 @@ Lead with what changed for the user, in their words. The entry answers "what can
 - Describe the diff, not the spec. Intent and shipped code diverge, and the changelog is the record of the second.
 - No internal vocabulary: no slice numbers, table names, component names, ticket ids.
 - No claims beyond the spec's success metric.
-- Plain text. Changelog lines never become branded artifacts.
+- Plain text.
 
 ## Hand back
 
