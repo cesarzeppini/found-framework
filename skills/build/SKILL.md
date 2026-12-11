@@ -75,7 +75,9 @@ User-facing strings introduced by a slice run through `skills/checks/voice-guard
 
 ## Park, don't ask
 
-Anything ambiguous mid-slice: make the reversible choice, log it, keep going. The final report carries it.
+Anything ambiguous mid-slice: make the reversible choice, append it to `work/<feature>/decisions.md` right then, keep going. The final report carries it.
+
+Log progress there too, one line per event: each slice `passed` or `attempt N failed` with the reason. That line is what a resumed run trusts, so write it after the full suite passes, never before.
 
 Park with the alternative named — "used the existing empty state pattern; the spec's wording suggests a lighter one" is reviewable, "made a judgment call on the empty state" is not.
 

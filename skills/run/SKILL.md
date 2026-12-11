@@ -1,7 +1,7 @@
 ---
 name: run
 description: The orchestrator. Given an approved SPEC.md, executes plan → build → review → ship in order, unattended, and ends by assembling the final report. Enforces the two-stop model, park-don't-ask, the effort ceiling as the only mid-run halt, and terminate-into-the-report on any blocking failure. Triggers when a human approves a spec or asks to run the pipeline on one.
-argument-hint: [feature] [--no-screenshots] [--no-distribution] [--channels=<ch1,ch2,...>]
+argument-hint: [feature] [--pause-after-plan] [--restart] [--no-screenshots] [--no-distribution] [--channels=<ch1,ch2,...>]
 ---
 
 # Run
@@ -22,6 +22,8 @@ Without this skill there is no loop — just five skills a human prompts one by 
 
 Per-invocation overrides, not project settings — they change nothing in `context/` and apply to this run only. Default (no flags) is the full pipeline described below, unchanged.
 
+- **`--pause-after-plan`** — Stops once tasks.md is written, for a human to read or edit the slices before any code. An opt-in third stop, for features where the slicing is the risky part. The run hands back the slice count, tier, effort ceiling and anything parked so far, logs `paused after plan`, and waits. `/run <feature>` again resumes at build.
+- **`--restart`** — Ignores an existing decisions log and starts from plan. The old log is renamed, not deleted. See "Resuming" below.
 - **`--no-screenshots`** — Review skips writing the screenshot images, so `checks/design-quality` is skipped and says so. `checks/a11y` still runs against the same live pages (the browser pass runs `--no-images` — see [scripts/screenshots.mjs](../../scripts/screenshots.mjs)).
 - **`--no-distribution`** — Ship skips the tier × channel fan-out entirely: no changelog, no social posts, no blog, nothing in `out/` per channel. `out/report.md` and legal drafting are unaffected — neither is a channel, and legal is never toggleable (RULES.md).
 - **`--channels=<ch1,ch2,...>`** — Overrides `context/DISTRIBUTION.md`'s on/off switches for this run only, without editing the file. Still intersected with the feature tier from Plan — a fix-tier feature with `--channels=blog` still produces only a changelog line, because the tier ceiling isn't a flag.
@@ -40,19 +42,55 @@ A missing `context/` is not something to invent your way around. Report it and s
 
 ## The two stops
 
-**Spec approval at the start. The final gate at the end.** Nothing else stops.
+**Spec approval at the start. The final gate at the end.** Nothing else stops — unless the run was started with `--pause-after-plan`, which adds one stop after plan, asked for by the human for this run only.
 
 Between them the run is unattended. That is the whole point: the human trades fifteen interruptions for one review session, and the report is what makes the trade honest.
 
 ## Standing rules for the whole run
 
-**Park, don't ask.** Ambiguous mid-run: make the reversible choice, log it with the alternative named, keep going. Irreversible or genuinely blocked items go to the report as questions.
+**Park, don't ask.** Ambiguous mid-run: make the reversible choice, log it in `decisions.md` with the alternative named, keep going. Irreversible or genuinely blocked items go to the report as questions.
 
 **Blocking never waits.** A failed test, a security finding, an a11y hit — the run fixes it. RULES.md sets the retry limit and the blocking severity threshold for every stage; the run enforces them rather than each stage choosing. After the attempts, the run *ends early* and the report says where and why. Mid-run the pipeline progresses or terminates. It never sits waiting for a human who isn't there.
 
 **The effort ceiling is the only legitimate mid-run halt.** If the slice count blows past the spec's ceiling, the spec was wrong; continuing burns effort on a bad foundation. Stop, report, wait.
 
 **No model names.** Tasks carry tiers; the tier map in this harness's CLAUDE.md or AGENTS.md resolves them.
+
+## The decisions log
+
+Every run keeps `work/<feature>/decisions.md`, written **as it goes**, not at the end. Two jobs: a run that dies mid-way — crash, closed laptop, context compaction — loses nothing it decided, and the next `/run <feature>` knows where to pick up.
+
+Each stage appends to it the moment something happens. Nobody rewrites earlier lines.
+
+```markdown
+# <feature> — decisions log
+
+## Progress
+- 2026-12-11 14:02  plan      done — 6 slices, tier feature, ceiling 8
+- 2026-12-11 14:20  slice 1   passed — 4 tests added, 61 passing
+- 2026-12-11 14:31  slice 2   attempt 1 failed — expiry test times out
+- 2026-12-11 14:40  slice 2   passed — 3 tests added, 64 passing
+
+## Decisions
+- [slice 2] parked — used the existing toast for the expiry error. Alternative: inline message. (src/routes/invite.tsx:22)
+- [plan] assumed — invites expire after 7 days; spec is silent.
+- [slice 4] question — needs a production email sender; none in STACK.md.
+```
+
+Kinds for the Decisions list: `parked`, `assumed`, `invented`, `changed`, `contradiction`, `argue` (a stage disagrees with the spec), `question` (irreversible or blocked), `@approved` (a marker added). One line each, the alternative named where there is one. A line in the log is the record; the stage's result block is a summary of it.
+
+The final report's sections 1 and 2 are assembled from this file, so nothing parked early is forgotten by the time Ship writes.
+
+### Resuming
+
+`/run <feature>` when the log exists and its last Progress line isn't `ship done` resumes instead of starting over:
+
+1. Read the log. The first stage or slice without a `done` / `passed` line is where work starts.
+2. Check the claim before trusting it: run the full suite. If it fails, the last slice marked passed isn't — treat it as not done and log that.
+3. If tasks.md changed since plan logged `done` (a human edited it during a pause), rerun plan's consistency check before building.
+4. Log `resumed at <stage/slice>` and continue. Decisions already in the log stay; the report carries them.
+
+A finished run (`ship done`) doesn't restart on its own: `/run <feature>` points to the report. `--restart` starts over, renaming the old log to `decisions.<date>.md` so its history survives.
 
 ## Stages
 
@@ -64,7 +102,7 @@ Between them the run is unattended. That is the whole point: the human trades fi
 
 **Ship** — light tier for copy. Tier × channel fan-out, all channels in parallel, everything into `out/`, unpublished.
 
-Each stage hands the next what it produced, and hands the report what it decided. A stage that ends the run still hands over everything up to that point — a terminated run produces a report, never silence.
+Each stage hands the next what it produced, and writes what it decided to the decisions log. A stage that ends the run still hands over everything up to that point — a terminated run produces a report, never silence.
 
 ## Assembling the final report
 
@@ -80,7 +118,7 @@ Ship writes `out/report.md`, but the run owns what goes in it.
 - **the rollout steps** from `out/rollout.md`, in full, when it exists, so nothing needed to go live is missed before deploying
 - **every `@approved` marker added during the run** — the file, the component, and who asked for it. Listed even when a human did ask, because a report filed only when the agent judges it necessary is a report the agent can decide not to file. Unconditional listing is what makes an unrequested marker visible.
 
-**2 — Decided without asking.** The price of not being interrupted:
+**2 — Decided without asking.** The price of not being interrupted. Read from the decisions log, not from memory:
 
 - every parked decision, with the alternative named
 - assumptions made where the spec was silent

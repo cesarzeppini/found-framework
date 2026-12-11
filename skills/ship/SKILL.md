@@ -129,7 +129,7 @@ Ship's last act writes `out/report.md`: one plain markdown file. Plain on purpos
 The run skill owns what goes in it and hands it over in five sections; Ship's job is rendering them in that order, because the order is the point. **Decisions, not activity** — see RULES.md.
 
 1. **Needs you** — early termination, blocked items as questions, blocking findings that survived their attempts, every `@approved` marker added during the run, and the rollout steps from `out/rollout.md` when it exists.
-2. **Decided without asking** — parked decisions with alternatives, assumptions, anything invented, anything changed in the existing setup, contradictions found, and where a stage would argue with the spec.
+2. **Decided without asking** — from `decisions.md`: parked decisions with alternatives, assumptions, anything invented, anything changed in the existing setup, contradictions found, and where a stage would argue with the spec.
 3. **Findings** — check results, severity marked, one line per check including the clean ones.
 4. **Produced** — acceptance criteria met, collateral linked from the manifest.
 5. **Component registry** — approved components, then unmarked ones that are in use with their import counts, then a count of unmarked-and-unimported. Whole codebase, not this run's diff.

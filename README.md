@@ -78,6 +78,8 @@ Judge the first few specs hard. If one is weak, fix the **spec skill**, not the 
 
 Plan → build → review → ship, unattended. It ends by surfacing the report, or terminates early into that same report if a blocking gate can't be cleared in three attempts.
 
+Every decision is written to `work/<feature>/decisions.md` as it's made. If a run dies mid-way, run it again: it picks up at the first unfinished slice. Add `--pause-after-plan` to read the slices before any code is written.
+
 ## What you get back
 
 Everything lands in `work/<feature>/out/`, unpublished:
