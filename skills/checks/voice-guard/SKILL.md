@@ -1,6 +1,6 @@
 ---
 name: voice-guard
-description: Runs on all of Ship's copy and on user-facing strings a build slice had to invent. scripts/prose-lint.mjs fails on the banned terms in the project's BRAND.md; a judgment layer covers register, channel fit, and claims the spec's success metric doesn't support. Blocking. Triggers whenever copy is written or changed.
+description: Runs on all of Ship's copy and on user-facing strings a build slice had to invent. With BRAND.md, scripts/prose-lint.mjs fails on its banned terms; without BRAND.md, a clarity pass only; a judgment layer covers register, channel fit, and claims the spec's success metric doesn't support. Blocking. Triggers whenever copy is written or changed.
 ---
 
 # voice-guard
@@ -9,13 +9,24 @@ Runs on every piece of copy Ship produces, and on user-facing strings a build sl
 
 Copy that SPEC.md already specifies is used **verbatim** — it was approved at the spec stop. This check exists for words nobody approved.
 
+## Without BRAND.md
+
+Marketing is optional, and a project without BRAND.md still has UI text. Skip the lint and the voice checks below — there's no voice to check against, and inventing one is worse than none. Check for **clarity only**:
+
+- plain words a user of this product knows; no internal names, table names or jargon
+- the same thing called the same name everywhere, matching GLOSSARY.md where it exists
+- errors say what happened and what to do next; buttons say what they do
+- no claims beyond the spec's success metric
+
+Same blocking rules as below. Report it as `voice-guard (clarity, no BRAND.md)` so the reader knows which check ran.
+
 ## Deterministic pass
 
 ```bash
 node scripts/prose-lint.mjs --brand context/BRAND.md work/<feature>/out/*.md
 ```
 
-The denylist is not maintained in this skill. It comes from the **banned words table in the project's BRAND.md** — word, why, use instead — so the words belong to the project and the script is only the mechanism. A project whose BRAND.md has no such table fails the lint with instructions rather than passing silently; an empty denylist that reports "clean" is worse than no check.
+The denylist is not maintained in this skill. It comes from the **banned words table in the project's BRAND.md** — word, why, use instead — so the words belong to the project and the script is only the mechanism. A project whose BRAND.md exists but has no such table fails the lint with instructions rather than passing silently; an empty denylist that reports "clean" is worse than no check.
 
 ## What the lint cannot see
 

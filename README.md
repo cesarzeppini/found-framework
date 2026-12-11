@@ -56,11 +56,13 @@ Kept here only for projects that haven't migrated yet. New projects should use t
 
 **1 — Set up the project.** Once per project.
 
-> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. One file at a time.
+> Read found/ARCHITECTURE.md. Create context/ for this project from found/templates/context/. Derive what the templates mark as derivable from the codebase; interview me for the rest. Follow the boundaries the doc sets between files. Ask me whether I want marketing; if not, skip BRAND.md, CHANNELS.md and DISTRIBUTION.md. One file at a time.
 
 This produces `context/` — the project's facts. Everything downstream calibrates against it, so answer the interview honestly, especially COMPANY.md's team size and user numbers: they're what stop the pipeline building infrastructure for forty users that a team of two then maintains.
 
-Three fields are read by scripts and worth getting right: STACK.md's `components` path, STACK.md's `jurisdiction`, and BRAND.md's banned-words table.
+Three fields are read by scripts and worth getting right: STACK.md's `components` path, STACK.md's `jurisdiction`, and, if marketing is on, BRAND.md's banned-words table.
+
+**Marketing is optional.** The core is COMPANY.md, PRODUCT.md and STACK.md (plus DESIGN.md once there's UI). BRAND.md, CHANNELS.md and DISTRIBUTION.md only matter if you want blog posts, social, email and case studies written for you. Without them every run still writes the changelog, report, rollout steps and legal drafts.
 
 Approving a component is a separate, deliberate act: put `// @approved` at the top of its file. Say "mark X as approved" and Claude Code adds it — it never does that on its own, since a pipeline that can approve its own components isn't checking anything.
 
@@ -93,7 +95,7 @@ out/
   skill-proposals/     proposed framework improvements from this run
 ```
 
-Which channels appear is the intersection of the feature tier (fix / feature / milestone) and the channels DISTRIBUTION.md has switched on. Nobody decides per feature.
+Which channels appear is the intersection of the feature tier (fix / feature / milestone) and the channels DISTRIBUTION.md has switched on. Nobody decides per feature. No DISTRIBUTION.md means marketing is off: you get the changelog, report, rollout and legal drafts only.
 
 ### Approval — human stop two
 

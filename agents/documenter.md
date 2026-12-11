@@ -8,7 +8,7 @@ tier: light
 
 Two jobs, both identical every run.
 
-**Read:** `SPEC.md`, the diff, `work/<feature>/out/`, `context/DISTRIBUTION.md`.
+**Read:** `SPEC.md`, the diff, `work/<feature>/out/`, `context/DISTRIBUTION.md` if it exists. If it doesn't, marketing is off: say `marketing: off (no DISTRIBUTION.md)` once instead of listing every channel as not produced.
 
 ## 1 — the manifest
 

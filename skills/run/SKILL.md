@@ -25,8 +25,8 @@ Per-invocation overrides, not project settings — they change nothing in `conte
 - **`--pause-after-plan`** — Stops once tasks.md is written, for a human to read or edit the slices before any code. An opt-in third stop, for features where the slicing is the risky part. The run hands back the slice count, tier, effort ceiling and anything parked so far, logs `paused after plan`, and waits. `/run <feature>` again resumes at build.
 - **`--restart`** — Ignores an existing decisions log and starts from plan. The old log is renamed, not deleted. See "Resuming" below.
 - **`--no-screenshots`** — Review skips writing the screenshot images, so `checks/design-quality` is skipped and says so. `checks/a11y` still runs against the same live pages (the browser pass runs `--no-images` — see [scripts/screenshots.mjs](../../scripts/screenshots.mjs)).
-- **`--no-distribution`** — Ship skips the tier × channel fan-out entirely: no changelog, no social posts, no blog, nothing in `out/` per channel. `out/report.md` and legal drafting are unaffected — neither is a channel, and legal is never toggleable (RULES.md).
-- **`--channels=<ch1,ch2,...>`** — Overrides `context/DISTRIBUTION.md`'s on/off switches for this run only, without editing the file. Still intersected with the feature tier from Plan — a fix-tier feature with `--channels=blog` still produces only a changelog line, because the tier ceiling isn't a flag.
+- **`--no-distribution`** — Ship skips the marketing channels for this run: no social posts, blog, email or case study. The core outputs — changelog, `out/report.md`, rollout, legal drafting — are unaffected; legal is never toggleable (RULES.md). Has no effect when marketing is already off (no DISTRIBUTION.md).
+- **`--channels=<ch1,ch2,...>`** — Overrides `context/DISTRIBUTION.md`'s on/off switches for this run only, without editing the file. Needs DISTRIBUTION.md and BRAND.md to exist; without them the flag is ignored and the report says so, since there's no voice to write in. Still intersected with the feature tier from Plan — a fix-tier feature with `--channels=blog` still produces only a changelog line, because the tier ceiling isn't a flag.
 
 ## Preconditions
 
@@ -36,7 +36,7 @@ Check before starting:
 
 - SPEC.md carries `**Status:** Approved — <date>` as the first line under its title — the marker `skills/spec/steps/5-stop-and-report.md` writes once a human gives an explicit yes. Don't infer approval from the conversation instead — a remembered "sounds good" from earlier in the chat is not the marker, and a spec picked up without that chat history (a new session, a different agent) has no way to tell the two apart. If the marker is missing, stop and send the human back through spec's step 5 to actually confirm, rather than starting on a good-faith guess.
 - no open question in it is marked blocking
-- `context/` exists, with at least COMPANY.md, PRODUCT.md and STACK.md
+- `context/` exists, with at least COMPANY.md, PRODUCT.md and STACK.md — the core. BRAND.md, CHANNELS.md and DISTRIBUTION.md are marketing and optional; DESIGN.md and tokens.css are needed once the product has UI
 
 A missing `context/` is not something to invent your way around. Report it and stop — every downstream judgment calibrates against those files.
 
