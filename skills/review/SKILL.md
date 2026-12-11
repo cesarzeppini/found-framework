@@ -71,7 +71,7 @@ This is why the whole set has to be harness-neutral: the review half runs somewh
 - acceptance criteria, each met or not, with the failing ones named — including the ones that passed, so the gate can tell coverage from silence
 - findings per check, severity marked, blocking or advisory, one line per check including the clean ones
 - affected legal documents from `checks/compliance`, passed to Ship
-- parked decisions carried from the slices, resolved or still open
+- parked decisions carried from the slices, resolved or still open — read from `decisions.md`; append `review done` and any new parked item there
 - **where you'd argue with the spec** — a feature that meets every criterion and still isn't right is the finding only this stage can make, since it's the first time anyone sees the whole thing working
 - any skill weakness noticed, written to `out/skill-proposals/` rather than applied
 

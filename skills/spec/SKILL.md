@@ -7,7 +7,7 @@ description: Writes work/<feature>/SPEC.md from context/ and the codebase, then 
 
 Turn a described feature into `work/<feature>/SPEC.md`. Reasoning tier.
 
-This is the first of the pipeline's two human stops. Everything downstream — slices, tests, checks, collateral — inherits this file's quality. A vague spec doesn't fail here; it fails in review, after the effort is spent.
+This is the first of the pipeline's two human stops (three when a run asks for `--pause-after-plan`). Everything downstream — slices, tests, checks, collateral — inherits this file's quality. A vague spec doesn't fail here; it fails in review, after the effort is spent.
 
 ## Steps
 

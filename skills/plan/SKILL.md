@@ -91,7 +91,7 @@ A blocking mismatch (a criterion no slice covers, a slice breaking a constraint)
 
 ## Output
 
-Write `work/<feature>/tasks.md` with the prep block, the slices, the feature tier and the effort ceiling. Then hand back to the run skill — Plan does not start building.
+Write `work/<feature>/tasks.md` with the prep block, the slices, the feature tier and the effort ceiling. Append `plan done` to `work/<feature>/decisions.md` with slice count, tier and ceiling, plus any assumption or ADR as a Decisions line. Then hand back to the run skill — Plan does not start building.
 
 **Report decisions, not activity** (RULES.md). Not the slice list, which is in the file — briefly:
 
