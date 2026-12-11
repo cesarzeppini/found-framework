@@ -3,6 +3,7 @@
 1. Read `context/` — all of it. COMPANY.md and STACK.md especially: they decide how much the spec has to raise. GLOSSARY.md sets the vocabulary the draft is written in.
 2. Read the codebase for the conventions the feature will inherit — routes, auth patterns, existing empty/loading/error treatments, the data model.
 3. Read `docs/adr/` for decisions already made in the area this feature touches, if the directory exists. A spec that contradicts a standing ADR without saying so is a spec that will surprise whoever wrote it.
+4. **Project rules missing?** If STACK.md's Baseline security rules don't yet cover who signs in, the permissions table, sessions, data, where data lives and payments, ask for them once, before this spec. Each question comes with a recommended answer. Write the answers into STACK.md: from then on build applies them on every slice and security-audit checks against them.
 
 ## Vocabulary
 
