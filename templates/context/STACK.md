@@ -28,6 +28,10 @@ How the local stack is started and reset, for proofs (the security tests that at
 
 If any of these is missing, standing it up is a Stage 0 task — the slice gates have nothing to run otherwise.
 
+## Git `[derive]`
+
+Default branch, the feature-branch naming pattern, and commit message style, if the project has one. Build commits once per passed slice using these; without them it uses `<feature>` as the branch and `slice N: <name>` as the message.
+
 ## Approved components `[ask]`
 
 > **Read by `design-system-guard`.** Keep the `components:` key and give it a real path.

@@ -7,6 +7,12 @@ description: Executes tasks.md — Stage 0 prep first, then vertical slices, eac
 
 Execute `work/<feature>/tasks.md`. Standard tier unless a task package says otherwise.
 
+## Commits
+
+Build works on a feature branch, never the default branch. If the run starts on the default branch, create `<feature>` (or the branch pattern STACK.md names) first.
+
+**One commit per gate passed:** Stage 0 once its gate passes, then each slice once the full suite passes — `slice 3: invite acceptance`, or the commit style STACK.md names. Commit before logging `passed` in `decisions.md`, so a passed line always has a commit behind it. Never push, never rewrite earlier commits; the human decides what reaches the remote and how it merges.
+
 ## Stage 0 — prepare
 
 Before any feature work, a pass over the existing codebase and database to make it ready for what's arriving: refactors, renames, extractions, dead code removal, schema changes the incoming feature needs.
@@ -77,7 +83,7 @@ User-facing strings introduced by a slice run through `skills/checks/voice-guard
 
 Anything ambiguous mid-slice: make the reversible choice, append it to `work/<feature>/decisions.md` right then, keep going. The final report carries it.
 
-Log progress there too, one line per event: each slice `passed` or `attempt N failed` with the reason. That line is what a resumed run trusts, so write it after the full suite passes, never before.
+Log progress there too, one line per event: each slice `passed` or `attempt N failed` with the reason. That line is what a resumed run trusts, so write it after the slice is committed, never before.
 
 Park with the alternative named — "used the existing empty state pattern; the spec's wording suggests a lighter one" is reviewable, "made a judgment call on the empty state" is not.
 

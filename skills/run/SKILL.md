@@ -86,9 +86,10 @@ The final report's sections 1 and 2 are assembled from this file, so nothing par
 `/run <feature>` when the log exists and its last Progress line isn't `ship done` resumes instead of starting over:
 
 1. Read the log. The first stage or slice without a `done` / `passed` line is where work starts.
-2. Check the claim before trusting it: run the full suite. If it fails, the last slice marked passed isn't — treat it as not done and log that.
-3. If tasks.md changed since plan logged `done` (a human edited it during a pause), rerun plan's consistency check before building.
-4. Log `resumed at <stage/slice>` and continue. Decisions already in the log stay; the report carries them.
+2. Return to the last good state: uncommitted changes belong to the slice that died, so discard them (`git stash` them first, so nothing is lost, and log the stash name). Every passed line has a commit behind it; if the last one doesn't, that slice isn't done.
+3. Check the claim before trusting it: run the full suite. If it fails, the last slice marked passed isn't — treat it as not done and log that.
+4. If tasks.md changed since plan logged `done` (a human edited it during a pause), rerun plan's consistency check before building.
+5. Log `resumed at <stage/slice>` and continue. Decisions already in the log stay; the report carries them.
 
 A finished run (`ship done`) doesn't restart on its own: `/run <feature>` points to the report. `--restart` starts over, renaming the old log to `decisions.<date>.md` so its history survives.
 
